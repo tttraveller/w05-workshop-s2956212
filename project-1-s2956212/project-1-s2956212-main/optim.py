@@ -24,10 +24,12 @@ def calculate_fitness(stop_config, pop_data, params):
     return tram_users
 
 
-def optimise_stops(random_solutions, pop_data, params, n_generations=10, patience =3, tol=1e-4):
+def optimise_stops(random_solutions, pop_data, params, n_generations=10):
     '''
     Uses a genetic algorithm to evolve a solution to maximise tram users and apply the early stopping criteria.
     '''
+    patience = 3
+    tol = 1e-4
     generation = random_solutions
     n_solutions, n_nodes = generation.shape
     n_best = n_solutions // 2
